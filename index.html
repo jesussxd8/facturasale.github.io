@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura - Tractores Alejandro Martel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="invoiceArea" class="invoice">
+
+    <!-- ENCABEZADO -->
+    <div class="header">
+        <img id="logoImg" class="logo">
+        <div class="title-block">
+            <h1>FACTURA</h1>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN SUPERIOR -->
+    <div class="flex-row top-info">
+        <div class="issuer-block">
+            <p><strong>Alejandro Alexis Martel Montesdeoca</strong></p>
+            <p>NIF: 42852841T</p>
+            <p>Los Lomitos, 18; Pino Santo alto, Santa Brígida</p>
+            <p>35300, Santa Brígida, Las Palmas</p>
+            <p>Teléfono: (34) 696576141</p>
+            <p>N/C Corriente: ES30 0049 5510 5224 9392 0717</p>
+        </div>
+
+        <div class="right-info">
+            <label>Fecha:</label>
+            <input type="date" id="invoiceDate">
+
+            <label>Nº de Factura:</label>
+            <input type="text" id="invoiceNumber" value="1">
+        </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- FACTURAR A -->
+    <div class="bill-to">
+        <h3>FACTURAR A:</h3>
+
+        <label>Nombre:</label>
+        <input id="clientName">
+
+        <label>Empresa:</label>
+        <input id="clientCompany">
+
+        <label>Dirección:</label>
+        <input id="clientAddress">
+
+        <label>Ciudad, Estado, Código Postal:</label>
+        <input id="clientCity">
+
+        <label>Teléfono:</label>
+        <input id="clientPhone">
+
+        <label>CIF:</label>
+        <input id="clientCIF">
+    </div>
+
+    <!-- TABLA -->
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>DESCRIPCIÓN</th>
+                <th>CANTIDAD</th>
+                <th>PRECIO/UD</th>
+                <th>TOTAL</th>
+            </tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
+    </table>
+
+    <button class="add-line" onclick="addLine()">Añadir línea</button>
+
+    <!-- TOTALES -->
+    <div class="summary">
+        <div class="summary-row">
+            <span>SUBTOTAL</span>
+            <span id="subtotal">0,00 €</span>
+        </div>
+
+        <div class="summary-row">
+            <span>IRPF -2%</span>
+            <span id="irpf">0,00 €</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>TOTAL</span>
+            <span id="total">0,00 €</span>
+        </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- COMENTARIOS -->
+    <div class="comments-block">
+        <h3>COMENTARIOS</h3>
+        <textarea id="comments" style="height:200px; width:100%;"></textarea>
+    </div>
+
+    <p class="footer-text">
+        Si usted tiene preguntas sobre esta factura, póngase en contacto con<br>
+        <strong>Alejandro Alexis Martel Montesdeoca</strong>, (34) 696576141, alejandroalexismartel@gmail.com
+    </p>
+
+</div>
+
+<!-- BOTÓN DESCARGAR PDF -->
+<div class="buttons-area">
+    <button class="pdf-btn" onclick="downloadPDF()">Descargar PDF</button>
+</div>
+
+<!-- Script PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
